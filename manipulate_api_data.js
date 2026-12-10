@@ -59,24 +59,46 @@ let API = "https://matthew-dean-brown.github.io/lifechoices_api/";
 
 // getAveragePages()
 // TODO: Fetch the authors and add an authorName property to each book using its authorId
-async function addAuthorNamesToBooks() {
-    let response = await fetch(API);
-    if (response.ok) {
-        let data = await response.json();
-        let books = data.books;
-        let authors = data.authors;
+// async function addAuthorNamesToBooks() {
+//     let response = await fetch(API);
+//     if (response.ok) {
+//         let data = await response.json();
+//         let books = data.books;
+//         let authors = data.authors;
 
-        books.forEach(book => {
-            let author = authors.find(author => author.id === book.authorId);
-            if (author) {
-                book.authorName = author.name;
-            }
-        });
-    }
-}
+//         books.forEach(book => {
+//             let author = authors.find(author => author.id === book.authorId);
+//             if (author) {
+//                 book.authorName = author.name;
+//             }
+//         });
+//     }
+// }
 
 
-addAuthorNamesToBooks()
+// addAuthorNamesToBooks()
+
 // TODO: Fetch a single author by id (/authors/6) and use filter() on the books to list the titles they wrote
+// async function getBooksByAuthor(authorId) {
+//     let response = await fetch(API);
+//     if (response.ok) {
+//         let data = await response.json();
+//         let author = data.authors.find(author => author.id === authorId);
+//         let books = data.books.filter(book => book.authorId === authorId).map(book => book.title);
+//         console.log(`Books by ${author.name}:`, books);
+//     }
+// }
 
+// getBooksByAuthor(4)
 // TODO: Fetch the loans for one member using a query string (/loans?memberId=1) and log how many books they have borrowed
+// async function getMemberLoans(memberId) {
+//     let response = await fetch(API);
+//     if (response.ok) {
+//         let data = await response.json();
+//         let name = data.members.find(member => member.id === memberId).firstName;
+//         let loans = data.loans.filter(loan => loan.memberId === memberId);
+//         console.log(`Number of books borrowed by member ${name}:`, loans.length);
+//     }
+// }
+
+// getMemberLoans(1)
